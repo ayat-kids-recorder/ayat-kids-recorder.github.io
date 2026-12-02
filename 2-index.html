@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=697259ce-685b-45c8-8a44-ce482fe5be1e
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>آيات النهاردة 📖</title>
+<style>
+:root{--bg:#fff7e0;--ink:#3b2a6b;--card-ink:#2b2150}
+@media (prefers-color-scheme:dark){:root{--bg:#2a2250;--ink:#ffe9a8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Tajawal",system-ui,sans-serif;padding:16px;max-width:640px;margin-inline:auto}
+h1{text-align:center;font-size:30px;margin:8px 0 2px}
+.sub{text-align:center;font-size:18px;margin:0 0 16px}
+#ref{font-size:26px;font-weight:800}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:10px}
+.v{display:flex;justify-content:center;align-items:center;border-radius:20px;padding:16px 0;color:var(--card-ink);font-size:28px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.12);cursor:pointer;border:4px solid transparent}
+.v.sel{border-color:#3b2a6b;transform:scale(1.05)}
+.box{background:#fff;color:var(--card-ink);border-radius:24px;padding:16px;margin:18px 0;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.box h2{margin:0 0 8px;font-size:22px}
+input::placeholder{color:#aaa;opacity:1}
+input{width:100%;font:inherit;font-size:20px;padding:12px;border-radius:16px;border:3px solid #ffb703;text-align:center;margin:8px 0}
+.row{display:flex;gap:8px}
+button{font:inherit;font-size:21px;font-weight:800;border:0;border-radius:999px;padding:14px 24px;margin:6px 4px;color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.rec{background:#e63946}.stop{background:#6a4c93}.send{background:#2a9d8f}
+audio{width:100%;margin:8px 0}
+.msg{font-size:20px;min-height:28px;margin:6px 0}
+[hidden]{display:none!important}
+#inapp{background:#ffe3e3;color:#7a1020;border:3px solid #e63946;border-radius:20px;padding:14px;margin:0 0 14px;text-align:center;font-size:19px;font-weight:700}
+#inapp button{background:#e63946;font-size:18px;padding:10px 18px}
+</style>
+</head>
+<body>
+<div class="box" id="adm" hidden>
+  <h2 style="margin-bottom:2px">✏️ اعملي لينك النهاردة</h2>
+  <div style="font-size:13px;color:#777;margin:0 0 8px">صفحة خاصة بخادم دراسة الكتاب</div>
+  <input id="aBook" placeholder="مثلا: إنجيل متى 15">
+  <div class="row"><input id="aFrom" type="number" inputmode="numeric" min="1" placeholder="من آية"><input id="aTo" type="number" inputmode="numeric" min="1" placeholder="إلى آية"></div>
+  <div class="msg" id="aErr" hidden style="background:#ffe3e3;color:#7a1020;border:3px solid #e63946;border-radius:16px;padding:10px;font-weight:800"></div>
+  <button class="send" id="aMake" type="button">اعمل اللينك 🔗</button>
+  <div id="aOut" hidden>
+    <div class="msg" style="font-weight:800">✅ اللينك جاهز</div>
+    <input id="aLink" readonly>
+    <button class="rec" id="aCopy" type="button" style="font-size:26px;width:100%;padding:18px">📋 انسخ اللينك</button>
+    <a id="aWa" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center;font:inherit;font-size:24px;font-weight:800;background:#25d366;color:#fff;border-radius:999px;padding:16px;margin:10px 0">📲 ابعتيه على واتساب</a>
+  </div>
+  <div class="msg" id="aMsg"></div>
+</div>
+</div>
+
+<div id="inapp" hidden>
+  ⚠️ لو التسجيل مش شغال: افتحوا اللينك في <b>Chrome</b> (أندرويد) أو <b>Safari</b> (آيفون) مش من جوه واتساب.<br>
+  دوس على النقط ⋮ فوق واختار «فتح في المتصفح» 👆
+  <div><button id="inCopy">📋 انسخ اللينك</button></div>
+</div>
+<div id="kids">
+<h1>📖 آيات النهاردة ⭐</h1>
+<p class="sub" id="ref"></p>
+<p class="sub">افتح الكتاب المقدس 📖 على الشاهد ده واقرا الآيات 👀<br>وبعدين دوس على رقم الآية اللي عجبتك 👆</p>
+<div id="list"></div>
+<div class="box">
+  <h2>🎤 سجّل الآية اللي عجبتك</h2>
+  <div class="msg" id="pick">اختار آية الأول 👆</div>
+  <input id="name" placeholder="اكتب اسمك هنا ✏️" maxlength="40">
+  <div><button class="rec" id="bRec">🎤 سجّل الآن</button><button class="stop" id="bStop" hidden>⏹ وقّف</button></div>
+  <audio id="player" controls hidden></audio>
+  <div><button class="send" id="bSend">ابعت ✅</button></div>
+  <div class="msg" id="msg"></div>
+</div>
+</div>
+
+<script>
+const ENDPOINT="https://script.google.com/macros/s/AKfycbwKwAqt5Z6cHAkfLM0VosF5ZTpkc944paaODn5MwyKzXiBV6qvnR9uyeDioPE-J0KQ/exec";
+const $=id=>document.getElementById(id);
+const AR="٠١٢٣٤٥٦٧٨٩";const ar=n=>String(n).replace(/\d/g,d=>AR[d]);
+const q=new URLSearchParams(location.search);
+function b64d(x){x=x.replace(/-/g,"+").replace(/_/g,"/");while(x.length%4)x+="=";const bin=atob(x);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u);}
+function b64e(t){const u=new TextEncoder().encode(t);let bin="";u.forEach(c=>bin+=String.fromCharCode(c));return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+let book=q.get("b")||"",from=parseInt(q.get("f")),to=parseInt(q.get("t"));
+if(q.get("d")){try{const p=b64d(q.get("d")).split("|");book=p[0];from=parseInt(p[1]);to=parseInt(p[2]);}catch(e){}}
+const COLORS=["#ffd6e0","#ffe8a3","#c7f2d4","#cfe8ff","#e5d4ff","#ffd9b8","#d4f5f0","#fbd1f0","#f3f5b5","#d9e4ff"];
+
+// ---- وضع الخادمة: افتحي اللينك وفي آخره ?admin ----
+if(q.has("admin")){
+  $("adm").hidden=false;
+  try{const sv=JSON.parse(localStorage.getItem("lastAdm")||"null");if(sv){$("aBook").value=sv.b||"";if(sv.f)$("aFrom").value=sv.f;if(sv.t)$("aTo").value=sv.t;}}catch(e){}
+  const err=(m,el)=>{const e=$("aErr");e.textContent="⚠️ "+m;e.hidden=false;$("aOut").hidden=true;if(el){el.focus();el.style.borderColor="#e63946";}e.scrollIntoView({block:"center"});};
+  ["aBook","aFrom","aTo"].forEach(i=>$(i).addEventListener("input",()=>{$(i).style.borderColor="";$("aErr").hidden=true;}));
+  $("aMake").onclick=()=>{
+    const b=$("aBook").value.trim(),f=parseInt($("aFrom").value),t=parseInt($("aTo").value);
+    if(!b){err("اكتبي اسم الشاهد الأول",$("aBook"));return;}
+    if(!f){err("اكتبي رقم أول آية",$("aFrom"));return;}
+    if(!t){err("اكتبي رقم آخر آية",$("aTo"));return;}
+    if(t<f){err("آخر آية لازم تكون أكبر من أول آية",$("aTo"));return;}
+    if(t-f>59){err("الآيات كتير أوي (أقصى حاجة ٦٠ آية)",$("aTo"));return;}
+    try{localStorage.setItem("lastAdm",JSON.stringify({b:b,f:f,t:t}));}catch(e){}
+    const link=location.origin+location.pathname+"?d="+b64e(b+"|"+f+"|"+t);
+    $("aErr").hidden=true;$("aLink").value=link;$("aOut").hidden=false;
+    $("aWa").href="https://wa.me/?text="+encodeURIComponent("آيات النهاردة 📖 "+b+" : "+ar(f)+" - "+ar(t)+"\n"+link);
+    $("aMsg").textContent="";$("aOut").scrollIntoView({block:"center"});
+  };
+  $("aCopy").onclick=async()=>{
+    try{await navigator.clipboard.writeText($("aLink").value);$("aMsg").textContent="اتنسخ ✅";}
+    catch(e){$("aLink").focus();$("aLink").select();try{document.execCommand("copy");$("aMsg").textContent="اتنسخ ✅";}catch(_){$("aMsg").textContent="حدّدت اللينك، انسخيه بإيدك";}}
+  };
+}
+
+// ---- تنبيه المتصفح الداخلي ----
+(function(){
+  const ua=navigator.userAgent||"";
+  const inApp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|; wv\)|MicroMessenger|GSA\//i.test(ua)||!(navigator.mediaDevices&&window.MediaRecorder);
+  if(inApp&&!q.has("admin")){$("inapp").hidden=false;}
+  $("inCopy").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$("inCopy").textContent="اتنسخ ✅";}catch(e){prompt("انسخ اللينك:",location.href);}};
+})();
+// ---- صفحة الأطفال ----
+let picked=-1,blob=null,rec=null,chunks=[];
+if(!book||!from||!to){
+  $("ref").textContent="استنّوا لينك النهاردة 🌟";$("list").textContent="";
+  document.querySelectorAll("#kids .sub:nth-of-type(2), #kids .box").forEach(e=>e.hidden=true);
+}else{
+  $("ref").textContent=book+" : "+ar(from)+" - "+ar(to);
+  for(let i=0;i<=to-from&&i<60;i++){
+    const d=document.createElement("div");d.className="v";d.style.background=COLORS[i%COLORS.length];
+    d.textContent=ar(from+i);
+    d.onclick=()=>{picked=i;[...document.querySelectorAll(".v")].forEach((x,j)=>x.classList.toggle("sel",j===i));
+      $("pick").textContent="اخترت آية رقم "+ar(from+i)+" 🌟";};
+    $("list").append(d);
+  }
+}
+$("bRec").onclick=async()=>{
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    chunks=[];rec=new MediaRecorder(st);
+    rec.ondataavailable=e=>chunks.push(e.data);
+    rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());
+      blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});
+      $("player").src=URL.createObjectURL(blob);$("player").hidden=false;
+      $("bRec").hidden=false;$("bStop").hidden=true;$("bRec").textContent="🔁 سجّل تاني";
+      $("msg").textContent="برافو! سمّع تسجيلك 👆";};
+    rec.start();$("bRec").hidden=true;$("bStop").hidden=false;$("msg").textContent="🔴 بنسمعك... اقرا الآية!";
+  }catch(e){$("inapp").hidden=false;$("msg").textContent="مش قادرين نفتح المايك 😢 اسمح للمتصفح باستخدام الميكروفون، أو افتح اللينك في Chrome/Safari";}
+};
+$("bStop").onclick=()=>{if(rec&&rec.state==="recording")rec.stop();};
+$("bSend").onclick=async()=>{
+  const name=$("name").value.trim();
+  if(picked<0){$("msg").textContent="اختار رقم آية الأول 👆";return;}
+  if(!blob){$("msg").textContent="سجّل صوتك الأول 🎤";return;}
+  if(!name){$("msg").textContent="اكتب اسمك الأول ✏️";return;}
+  if(blob.size>6000000){$("msg").textContent="التسجيل طويل أوي، سجّل الآية بس 🙂";return;}
+  $("bSend").disabled=true;$("msg").textContent="بنبعت تسجيلك... استنى ثانية ⏳";
+  try{
+    const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(blob);});
+    const payload={name:name,ref:book+" : "+from+"-"+to,verse:from+picked,mime:blob.type||"audio/webm",audio:b64};
+    const resp=await fetch(ENDPOINT,{method:"POST",body:JSON.stringify(payload)});
+    const j=await resp.json();
+    if(!j.ok)throw new Error(j.error||"fail");
+    $("msg").textContent="تم التسجيل ✅ برافو يا "+name+" يا بطل! ⭐🎉";
+    $("bSend").hidden=true;$("bRec").hidden=true;
+  }catch(e){$("bSend").disabled=false;$("msg").textContent="ما اتبعتش، تأكد من النت وجرّب تاني 🙂";}
+};
+</script>
+</body>
+</html>
